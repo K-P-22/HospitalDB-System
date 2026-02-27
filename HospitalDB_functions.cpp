@@ -46,6 +46,7 @@ void newPatient(string first, string last){
     }
     else{
         cout << first+" "+last << " could not be added to the patient list." << endl;
+        
     }
 
 }

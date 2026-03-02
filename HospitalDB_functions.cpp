@@ -1,60 +1,48 @@
-#include <vector>
 #include <iostream>
-#include <iomanip>
 #include <unordered_map>
-#include <string>
-
-
+#include "HospitalDB_fuctions.h"
 using namespace std;
 
-unordered_map<int, string> Patient_list;
-
-class Patients{
-    public:
-    int PatientID;
-    string first, last, address, Date_of_Birth, insurance, username, password, email, phone, date_left;
-
-    void add_to_list(string, string);
-//Password must have requirements
-//Will be able to sort and search for all of the above information
-
-
-};
+unordered_map<int, Patients> Patient_list;
 int CurrID = 0;
 
-//Gets users last name can be used like: first = getfirstName();
-string getfirstName(){
-    string first;
-    cout << "Patient's first name: ";
-    cin >> first;
-    return first;
-}
-//Gets users last name can be used like: last = getlastName();
-string getlastName(){
-    string last;
-    cout << "Patient's last name: ";
-    cin >> last;
-    return last;
-}
-void newPatient(string first, string last){
-    CurrID++;
-    auto result = Patient_list.insert({CurrID, last});
-    cout << "Insert ID: " << CurrID << (result.second ? "Success":"Failed");
-    cout << endl;
-    if(result.second){
-        cout << first+" "+last << " added to the patient list." << endl; 
-    }
-    else{
-        cout << first+" "+last << " could not be added to the patient list." << endl;
-        
+string getfullName() {
+    string first, last;
+    char choice;
+
+    cout << "Returning patient? (Y/N): ";
+    cin >> choice;
+    while (choice != 'Y' && choice != 'y' && choice != 'N' && choice != 'n') {
+        cout << "Enter valid option (Y/N): ";
+        cin >> choice;
     }
 
+    if (choice == 'Y' || choice == 'y') {
+        int id;
+        cout << "Enter Patient's ID#: ";
+        cin >> id;
+
+        if (Patient_list.find(id) != Patient_list.end()) {
+            Patients currPatient = Patient_list[id];
+            cout << "Patient found: " << currPatient.getFullName() << endl;
+            return currPatient.getFullName();
+        } else {
+            cout << "Patient not found.\n";
+            return "";
+        }
+    } else {
+        cout << "Enter patient's first name: ";
+        cin >> first;
+        cout << "Enter patient's last name: ";
+        cin >> last;
+
+        CurrID++;
+        Patients newP(first, last, CurrID);
+        Patient_list.insert({CurrID, newP});
+
+        cout << newP.getFullName() << " added to the patient list.\n";
+        cout << "Assigned ID: " << CurrID << endl;
+
+        return newP.getFullName();
+    }
 }
-//Adds user to unordered map. 
-//first, last, PatientID
-/*
-void Patients::add_to_list(string first, string last){
-    CurrID++;
-    auto result = Patient_list.insert({ID, last});
-}
-*/
